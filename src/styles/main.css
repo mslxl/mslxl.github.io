@@ -3,6 +3,19 @@
   --c-scrollbar: #ddd;
   --c-scrollbar-hover: #bbb;
   --c-text: #000;
+
+  /* Market charts */
+  --chart-up: #d93f46;
+  --chart-down: #1f9d63;
+  --chart-up-soft: rgba(217, 63, 70, 0.16);
+  --chart-down-soft: rgba(31, 157, 99, 0.16);
+  --chart-ma-5: #f59e0b;
+  --chart-ma-10: #3b82f6;
+  --chart-ma-20: #a855f7;
+  --chart-ma-60: #64748b;
+  --chart-grid: rgba(120, 120, 120, 0.18);
+  --chart-panel: rgba(120, 120, 120, 0.05);
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.97);
 }
 
 :root.dark {
@@ -10,6 +23,19 @@
   --c-scrollbar: #222;
   --c-scrollbar-hover: #444;
   --c-text: #fff;
+
+  /* Market charts */
+  --chart-up: #ff6b6b;
+  --chart-down: #3ddc97;
+  --chart-up-soft: rgba(255, 107, 107, 0.18);
+  --chart-down-soft: rgba(61, 220, 151, 0.18);
+  --chart-ma-5: #fbbf24;
+  --chart-ma-10: #60a5fa;
+  --chart-ma-20: #c084fc;
+  --chart-ma-60: #94a3b8;
+  --chart-grid: rgba(200, 200, 200, 0.16);
+  --chart-panel: rgba(200, 200, 200, 0.05);
+  --chart-tooltip-bg: rgba(10, 10, 10, 0.97);
 }
 
 html {

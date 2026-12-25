@@ -6,7 +6,10 @@ import astroExpressiveCode from 'astro-expressive-code'
 import mdx from '@astrojs/mdx'
 import { unified } from '@astrojs/markdown-remark'
 import { typst } from 'astro-typst'
+import remarkMath from 'remark-math'
+import rehypeKatex from 'rehype-katex'
 import { remarkPlugins, rehypePlugins } from './plugins'
+import remarkReadingTime from './plugins/remark-reading-time'
 import { SITE } from './src/config'
 
 import svelte from '@astrojs/svelte';
@@ -24,7 +27,15 @@ export default defineConfig({
       if (id.endsWith('.html.typ') || id.includes('/html/')) return 'html'
       return 'svg'
     },
-  }), mdx({ extendMarkdownConfig: false, syntaxHighlight: false }), svelte()],
+  }), mdx({
+    extendMarkdownConfig: false,
+    syntaxHighlight: false,
+    // MDX does not inherit `markdown.processor`, so enable math and reading time explicitly.
+    processor: unified({
+      remarkPlugins: [remarkMath, remarkReadingTime],
+      rehypePlugins: [rehypeKatex],
+    }),
+  }), svelte()],
   markdown: {
     syntaxHighlight: false,
     processor: unified({
